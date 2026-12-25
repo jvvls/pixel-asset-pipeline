@@ -22,8 +22,8 @@ python -m venv .venv
 
 1. Aceite a licença em https://huggingface.co/stabilityai/stable-fast-3d (Stability AI Community License: grátis até US$ 1M de receita anual).
 2. `.venv/Scripts/huggingface-cli login` com um token de leitura.
-3. Instale um compilador C++ (Visual Studio Build Tools, carga "Desenvolvimento para desktop com C++") e rode `.venv/Scripts/python -m pip install -r vendor/stable-fast-3d/requirements.txt`.
-4. `python scripts/setup_models.py --sf3d` confere tudo. Use com `--backend sf3d` (e `--device cpu` se faltar VRAM).
+3. Instale um compilador C++ (Visual Studio Build Tools, carga "Desenvolvimento para desktop com C++") e siga [requirements-sf3d.txt](requirements-sf3d.txt).
+4. `python scripts/setup_models.py --sf3d` confere tudo. Use com `--backend sf3d --device cpu`: em 4 GB de VRAM ele estoura a memória, e na CPU leva ~2 min por imagem. A geometria sai mais definida que a do TripoSR, mas o albedo dele clareia as cores; prefira `texture.final = "b"`.
 
 ## Uso
 

@@ -1,0 +1,9 @@
+# Backend opcional Stable Fast 3D. Exige compilador C++ (Windows: VS Build Tools, carga C++),
+# rodando num prompt com vcvars64.bat. As extensões são compiladas sem CUDA (sem CUDA Toolkit).
+# Na GTX 1650 (4 GB) o SF3D estoura a VRAM: use --device cpu (~2 min por imagem).
+# gpytoolbox: 0.2.0 (fixado pelo SF3D) não tem wheel para Python 3.12; 0.3.8 tem.
+jaxtyping==0.2.31
+open_clip_torch==2.24.0
+pynanoinstantmeshes==0.0.3
+gpytoolbox==0.3.8
+# depois: pip install --no-build-isolation ./vendor/stable-fast-3d/texture_baker/ ./vendor/stable-fast-3d/uv_unwrapper/
