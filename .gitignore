@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# pesos e dependências externas baixadas
+models/
+vendor/
+*.ckpt
+*.safetensors
+
+# saídas geradas
+assets/*/
+!assets/.gitkeep
+*.blend1
