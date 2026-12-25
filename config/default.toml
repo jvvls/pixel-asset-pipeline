@@ -1,0 +1,50 @@
+# Configuração padrão. Flags da CLI sobrescrevem estes valores.
+# Um asset pode ter config própria: python pipeline.py --config minha.toml ...
+
+[tools]
+# Caminho do Blender. Vazio = variável de ambiente BLENDER ou o caminho padrão do Windows.
+blender = ""
+
+[prepare]
+# Fração da imagem ocupada pelo asset depois do recorte (o TripoSR foi treinado com ~0.85).
+foreground_ratio = 0.85
+# Tamanho da imagem preparada (quadrada).
+size = 512
+
+[generate]
+backend = "triposr"            # triposr | sf3d
+device = "cuda"                # cuda | cpu
+# Menor = menos VRAM, mais lento. 8192 é o padrão do TripoSR (~6 GB); 2048 cabe em 4 GB.
+chunk_size = 2048
+mc_resolution = 256            # resolução do marching cubes do TripoSR
+raw_texture_size = 1024        # atlas da malha bruta (antes do pixel art)
+
+[cleanup]
+target_polygons = 5000         # triângulos na malha de jogo
+height_m = 1.8                 # altura final em metros; 0 mantém a escala do modelo
+merge_distance = 0.0001
+auto_smooth_angle = 40         # graus; acima disso a aresta fica dura
+uv_island_margin = 0.02
+# Frente da cabeça numa ilha própria com mais texels (rosto legível em 256x256).
+# head_top_fraction = faixa superior da altura tratada como cabeça; ajuste por asset
+# (0.3 para busto, ~0.15 para corpo inteiro). head_texel_scale = 1.0 desliga.
+head_top_fraction = 0.3
+head_texel_scale = 2.0
+
+[texture]
+size = 256                     # 128 | 256 | 512
+palette_size = 32              # 16 | 32 | 64
+bake_size = 1024               # resolução intermediária antes de reduzir
+dither = 0.0                   # 0 = sem dithering; 0.0–1.0 = força do Bayer 4x4
+denoise = 0                    # raio do filtro de mediana antes da quantização (0 desliga; 1 apaga olhos de 2 px)
+remove_isolated = true         # troca pixel isolado pela cor da vizinhança
+method = "both"                # a | b | both
+final = "b"                    # qual textura vai para o export: a | b
+palette_file = ""              # paleta fixa opcional (.hex ou .gpl); vazio = calcula da imagem
+
+[preview]
+size = 512
+distances = [1.0, 3.0, 8.0]    # múltiplos da altura do asset, para checar cintilação/legibilidade
+
+[export]
+name = ""                      # vazio = nome da pasta de saída
