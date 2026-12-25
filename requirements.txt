@@ -1,0 +1,22 @@
+# PyTorch com CUDA 12.4 (GTX 1650 = sm_75). Instale antes, com o índice do PyTorch:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# Sem GPU NVIDIA, use --index-url https://download.pytorch.org/whl/cpu
+
+# pipeline
+numpy==1.26.4
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+scikit-image==0.24.0
+trimesh==4.4.9
+pytest==8.3.3
+
+# TripoSR (vendor/TripoSR, commit fixado em scripts/setup_models.py)
+omegaconf==2.3.0
+einops==0.7.0
+transformers==4.42.3
+huggingface-hub==0.23.4
+xatlas==0.0.9
+moderngl==5.10.0
+rembg==2.0.57
+onnxruntime==1.19.2
+imageio==2.36.0

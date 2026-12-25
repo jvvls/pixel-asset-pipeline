@@ -10,7 +10,9 @@ vendor/
 *.ckpt
 *.safetensors
 
-# saídas geradas
+# referências do usuário (podem ser privadas) e saídas geradas
+references/*
+!references/.gitkeep
 assets/*/
 !assets/.gitkeep
 *.blend1
