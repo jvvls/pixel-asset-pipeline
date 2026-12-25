@@ -1,7 +1,27 @@
 # Arquitetura — pipeline imagem → asset 3D com textura pixel art
 
-Status: **proposta, aguardando aprovação** (spec §8: apresentar antes de implementar).
-Pesquisa feita em 2026-12-25. Números de VRAM marcados "(oficial)" vêm do README/model card do projeto; os demais são de fontes secundárias e precisam ser confirmados na prática.
+Status: **MVP implementado** (2026-12-25). Aprovado com: só backends locais, TripoSR como padrão, SF3D preparado (depende de login no HF e compilador C++).
+Pesquisa feita em 2026-12-25.
+
+## 0. Medido no primeiro teste de ponta a ponta
+
+Imagem de teste: `examples/police_woman.png`, do próprio repositório do TripoSR (busto). Ainda falta testar com uma referência do jogo.
+
+| Medida | Valor |
+|---|---|
+| VRAM de pico do TripoSR (chunk 2048, mc 256) | **2,4 GB** na GTX 1650 |
+| generate (carregar + inferir + extrair + bake 1024) | 62 s (inferência 2,8 s; bake 43 s) |
+| cleanup / texture / preview / export | 5 s / 14 s / 7 s / 2 s |
+| Malha bruta → malha de jogo | 151.628 → 4.999 triângulos |
+| UVs: Smart UV Project (testado) | 400–480 ilhas, 15–20% do atlas |
+| UVs: segmentação por direção (adotada) | 12–13 ilhas, ~40% do atlas, 52 texels/m em média (atlas 256) |
+| Unity 6000.7 (batchmode) | rotação 0, escala 1, altura 1,80 m, frente em +Z, textura Point/sem compressão/256 |
+
+Desvios em relação ao plano, com o motivo:
+
+- **UVs:** o Smart UV Project fragmentou a malha decimada. Por isso a segmentação em 6 direções com suavização, mais uma ilha própria para a frente da cabeça com 2× texels.
+- **Bake do TripoSR:** o `tsr.bake_texture` original só funciona na CPU (falha com o modelo na GPU). Foi reimplementado no backend.
+- **Caminho B:** a visibilidade é medida com um bake de luz direta, com um sol na direção de cada vista sobre material branco. Isso dá N·V × sombra sem rasterizar texels em Python. Números de VRAM marcados "(oficial)" vêm do README/model card do projeto; os demais são de fontes secundárias e precisam ser confirmados na prática.
 
 ## 1. Hardware alvo
 
